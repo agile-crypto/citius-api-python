@@ -65,6 +65,11 @@ class CryptoPolicyServiceStub:
                 request_serializer=messages_dot_policy__pb2.BatchEvaluatePolicyRequest.SerializeToString,
                 response_deserializer=messages_dot_policy__pb2.BatchEvaluatePolicyResponse.FromString,
                 _registered_method=True)
+        self.ListAllowedAlgorithms = channel.unary_unary(
+                '/caas.crypto.v1.CryptoPolicyService/ListAllowedAlgorithms',
+                request_serializer=messages_dot_policy__pb2.ListAllowedAlgorithmsRequest.SerializeToString,
+                response_deserializer=messages_dot_policy__pb2.ListAllowedAlgorithmsResponse.FromString,
+                _registered_method=True)
 
 
 class CryptoPolicyServiceServicer:
@@ -138,6 +143,14 @@ class CryptoPolicyServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListAllowedAlgorithms(self, request, context):
+        """ListAllowedAlgorithms returns the list of algorithm templates allowed by a given policy, in order
+        of preference. This is useful for clients that want to select an algorithm that is allowed by policy.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_CryptoPolicyServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -175,6 +188,11 @@ def add_CryptoPolicyServiceServicer_to_server(servicer, server):
                     servicer.BatchEvaluatePolicy,
                     request_deserializer=messages_dot_policy__pb2.BatchEvaluatePolicyRequest.FromString,
                     response_serializer=messages_dot_policy__pb2.BatchEvaluatePolicyResponse.SerializeToString,
+            ),
+            'ListAllowedAlgorithms': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListAllowedAlgorithms,
+                    request_deserializer=messages_dot_policy__pb2.ListAllowedAlgorithmsRequest.FromString,
+                    response_serializer=messages_dot_policy__pb2.ListAllowedAlgorithmsResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -382,6 +400,33 @@ class CryptoPolicyService:
             '/caas.crypto.v1.CryptoPolicyService/BatchEvaluatePolicy',
             messages_dot_policy__pb2.BatchEvaluatePolicyRequest.SerializeToString,
             messages_dot_policy__pb2.BatchEvaluatePolicyResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListAllowedAlgorithms(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/caas.crypto.v1.CryptoPolicyService/ListAllowedAlgorithms',
+            messages_dot_policy__pb2.ListAllowedAlgorithmsRequest.SerializeToString,
+            messages_dot_policy__pb2.ListAllowedAlgorithmsResponse.FromString,
             options,
             channel_credentials,
             insecure,

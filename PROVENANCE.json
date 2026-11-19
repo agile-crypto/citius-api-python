@@ -2,19 +2,19 @@
   "format_version": 1,
   "generation": {
     "buf_template_sha256": "5be28b03b8b49cd1ca96d100d711f3b0c7b935c087b0fdc72275443f2d6e5ae0",
-    "generated_code_sha256": "096ead39c529089d0f08e30c363e0e6e93e26c6c0e660c721289bdd032ca2785",
+    "generated_code_sha256": "00bb99ef96ebc5252146f045e651313c368fc976e76eae10c5b374af725bbf51",
     "packager_sha256": "d5c20bc499244fba48ae5e95b57ff51c29ebfa2a6d62716adef56ed0b9bb535b",
     "release_workflow_sha256": "ed4855070b13c77b3e12b51a690a76b9d7d6b2604dd6c6cdb6e1dbfbb0f48a1f",
-    "schema_sha256": "92f2d2b735be94b9dc5ca229b2ed80edee647c71131d95d9a360d395283fc137",
+    "schema_sha256": "19c5c8fa8b726c14987a1e5bd849fb57e2636f50c18c15b84a344e8c9a613d1a",
     "verification_workflow_sha256": "70f90d37146e382a57f112785b70ced0e40c40749c3bb2508c28db020e175df6"
   },
   "package": {
     "name": "citius-api-python",
-    "version": "0.3.0"
+    "version": "0.0.0.dev0+7da2c0e9cff6"
   },
   "source": {
-    "ref": "v0.3.0",
+    "ref": "main",
     "repository": "agile-crypto/api",
-    "revision": "2eb364a69b5a7ba41d3770af35248f452930a787"
+    "revision": "7da2c0e9cff65827f23b51266238e7f4c65a9a76"
   }
 }
