@@ -219,3 +219,23 @@ class BatchEvaluatePolicyResponse(_message.Message):
     allowed_count: int
     denied_count: int
     def __init__(self, results: _Optional[_Iterable[_Union[EvaluatePolicyResponse, _Mapping]]] = ..., allowed_count: _Optional[int] = ..., denied_count: _Optional[int] = ...) -> None: ...
+
+class ListAllowedAlgorithmsRequest(_message.Message):
+    __slots__ = ("policy_name", "filters")
+    POLICY_NAME_FIELD_NUMBER: _ClassVar[int]
+    FILTERS_FIELD_NUMBER: _ClassVar[int]
+    policy_name: str
+    filters: _common_pb2.ScopeSpecification
+    def __init__(self, policy_name: _Optional[str] = ..., filters: _Optional[_Union[_common_pb2.ScopeSpecification, _Mapping]] = ...) -> None: ...
+
+class ListAllowedAlgorithmsResponse(_message.Message):
+    __slots__ = ("policy_name", "policy_version", "allowed_templates", "legacy_templates")
+    POLICY_NAME_FIELD_NUMBER: _ClassVar[int]
+    POLICY_VERSION_FIELD_NUMBER: _ClassVar[int]
+    ALLOWED_TEMPLATES_FIELD_NUMBER: _ClassVar[int]
+    LEGACY_TEMPLATES_FIELD_NUMBER: _ClassVar[int]
+    policy_name: str
+    policy_version: int
+    allowed_templates: _containers.RepeatedScalarFieldContainer[str]
+    legacy_templates: _containers.RepeatedScalarFieldContainer[str]
+    def __init__(self, policy_name: _Optional[str] = ..., policy_version: _Optional[int] = ..., allowed_templates: _Optional[_Iterable[str]] = ..., legacy_templates: _Optional[_Iterable[str]] = ...) -> None: ...

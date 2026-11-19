@@ -94,6 +94,11 @@ class CryptoServiceStub:
                 request_serializer=messages_dot_random__pb2.SeedRandomRequest.SerializeToString,
                 response_deserializer=messages_dot_random__pb2.SeedRandomResponse.FromString,
                 _registered_method=True)
+        self.VerifyWithPublicKey = channel.unary_unary(
+                '/caas.crypto.v1.CryptoService/VerifyWithPublicKey',
+                request_serializer=messages_dot_signing__pb2.VerifyWithPublicKeyRequest.SerializeToString,
+                response_deserializer=messages_dot_signing__pb2.VerifyWithPublicKeyResponse.FromString,
+                _registered_method=True)
 
 
 class CryptoServiceServicer:
@@ -201,6 +206,16 @@ class CryptoServiceServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def VerifyWithPublicKey(self, request, context):
+        """============== Stateless Signature Verification =================
+
+        Stateless signature verification using a public key (no key management required).
+        The public key is provided in the request, and the signature is verified against the provided data.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_CryptoServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -263,6 +278,11 @@ def add_CryptoServiceServicer_to_server(servicer, server):
                     servicer.SeedRandom,
                     request_deserializer=messages_dot_random__pb2.SeedRandomRequest.FromString,
                     response_serializer=messages_dot_random__pb2.SeedRandomResponse.SerializeToString,
+            ),
+            'VerifyWithPublicKey': grpc.unary_unary_rpc_method_handler(
+                    servicer.VerifyWithPublicKey,
+                    request_deserializer=messages_dot_signing__pb2.VerifyWithPublicKeyRequest.FromString,
+                    response_serializer=messages_dot_signing__pb2.VerifyWithPublicKeyResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -605,6 +625,33 @@ class CryptoService:
             '/caas.crypto.v1.CryptoService/SeedRandom',
             messages_dot_random__pb2.SeedRandomRequest.SerializeToString,
             messages_dot_random__pb2.SeedRandomResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def VerifyWithPublicKey(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/caas.crypto.v1.CryptoService/VerifyWithPublicKey',
+            messages_dot_signing__pb2.VerifyWithPublicKeyRequest.SerializeToString,
+            messages_dot_signing__pb2.VerifyWithPublicKeyResponse.FromString,
             options,
             channel_credentials,
             insecure,
