@@ -2,6 +2,8 @@ from citius_api.messages import metadata_pb2 as _metadata_pb2
 from citius_api.types import algorithm_params_pb2 as _algorithm_params_pb2
 from citius_api.types import common_pb2 as _common_pb2
 from citius_api.types import operation_params_pb2 as _operation_params_pb2
+from citius_api.types import implementation_pb2 as _implementation_pb2
+from citius_api.types import templates_pb2 as _templates_pb2
 from citius_api.buf.validate import validate_pb2 as _validate_pb2
 from google.protobuf.internal import containers as _containers
 from google.protobuf import descriptor as _descriptor
@@ -468,3 +470,57 @@ class VerifyMessageFinalResponse(_message.Message):
     SUCCESS_FIELD_NUMBER: _ClassVar[int]
     success: bool
     def __init__(self, success: _Optional[bool] = ...) -> None: ...
+
+class VerifyWithPublicKeyRequest(_message.Message):
+    __slots__ = ("public_key", "public_key_format", "input", "signature", "no_context", "domain_context", "vendor_context", "template_id", "policy_name", "provider_id", "provider_configuration", "provider_requirements", "user_context")
+    class ProviderConfigurationEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
+    class UserContextEntry(_message.Message):
+        __slots__ = ("key", "value")
+        KEY_FIELD_NUMBER: _ClassVar[int]
+        VALUE_FIELD_NUMBER: _ClassVar[int]
+        key: str
+        value: str
+        def __init__(self, key: _Optional[str] = ..., value: _Optional[str] = ...) -> None: ...
+    PUBLIC_KEY_FIELD_NUMBER: _ClassVar[int]
+    PUBLIC_KEY_FORMAT_FIELD_NUMBER: _ClassVar[int]
+    INPUT_FIELD_NUMBER: _ClassVar[int]
+    SIGNATURE_FIELD_NUMBER: _ClassVar[int]
+    NO_CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    DOMAIN_CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    VENDOR_CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    TEMPLATE_ID_FIELD_NUMBER: _ClassVar[int]
+    POLICY_NAME_FIELD_NUMBER: _ClassVar[int]
+    PROVIDER_ID_FIELD_NUMBER: _ClassVar[int]
+    PROVIDER_CONFIGURATION_FIELD_NUMBER: _ClassVar[int]
+    PROVIDER_REQUIREMENTS_FIELD_NUMBER: _ClassVar[int]
+    USER_CONTEXT_FIELD_NUMBER: _ClassVar[int]
+    public_key: bytes
+    public_key_format: _common_pb2.KeyFormat
+    input: bytes
+    signature: bytes
+    no_context: _operation_params_pb2.NoParams
+    domain_context: _operation_params_pb2.SignatureDomainContext
+    vendor_context: _operation_params_pb2.VendorSignatureContext
+    template_id: str
+    policy_name: str
+    provider_id: str
+    provider_configuration: _containers.ScalarMap[str, str]
+    provider_requirements: _implementation_pb2.ProviderRequirements
+    user_context: _containers.ScalarMap[str, str]
+    def __init__(self, public_key: _Optional[bytes] = ..., public_key_format: _Optional[_Union[_common_pb2.KeyFormat, str]] = ..., input: _Optional[bytes] = ..., signature: _Optional[bytes] = ..., no_context: _Optional[_Union[_operation_params_pb2.NoParams, _Mapping]] = ..., domain_context: _Optional[_Union[_operation_params_pb2.SignatureDomainContext, _Mapping]] = ..., vendor_context: _Optional[_Union[_operation_params_pb2.VendorSignatureContext, _Mapping]] = ..., template_id: _Optional[str] = ..., policy_name: _Optional[str] = ..., provider_id: _Optional[str] = ..., provider_configuration: _Optional[_Mapping[str, str]] = ..., provider_requirements: _Optional[_Union[_implementation_pb2.ProviderRequirements, _Mapping]] = ..., user_context: _Optional[_Mapping[str, str]] = ...) -> None: ...
+
+class VerifyWithPublicKeyResponse(_message.Message):
+    __slots__ = ("valid", "template_id", "provider_id")
+    VALID_FIELD_NUMBER: _ClassVar[int]
+    TEMPLATE_ID_FIELD_NUMBER: _ClassVar[int]
+    PROVIDER_ID_FIELD_NUMBER: _ClassVar[int]
+    valid: bool
+    template_id: str
+    provider_id: str
+    def __init__(self, valid: _Optional[bool] = ..., template_id: _Optional[str] = ..., provider_id: _Optional[str] = ...) -> None: ...
